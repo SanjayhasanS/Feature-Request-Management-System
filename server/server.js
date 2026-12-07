@@ -4,6 +4,7 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const featureRequestRoutes = require("./routes/featureRequestRoutes");
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/feature-requests", featureRequestRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ message: "Route not found" });
