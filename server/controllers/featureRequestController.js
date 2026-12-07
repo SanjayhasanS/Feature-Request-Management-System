@@ -48,9 +48,10 @@ exports.createFeatureRequest = async (req, res) => {
 
 exports.getMyFeatureRequests = async (req, res) => {
   try {
-    const featureRequests = await FeatureRequest.find({ createdBy: req.user._id }).sort({
-      createdAt: -1,
-    });
+    const featureRequests = await FeatureRequest.find({
+      createdBy: req.user._id,
+      isVisible: true,
+    }).sort({ createdAt: -1 });
     res.json({ count: featureRequests.length, featureRequests });
   } catch (error) {
     res.status(500).json({ message: "Server error" });
