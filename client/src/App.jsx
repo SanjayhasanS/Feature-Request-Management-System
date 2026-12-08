@@ -1,27 +1,41 @@
+import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./hooks/useAuth";
+import { homeFor } from "./utils/roleHome";
+import ProtectedRoute from "./components/ProtectedRoute";
+import AppLayout from "./components/AppLayout";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import UserDashboard from "./pages/UserDashboard";
+import AdminDashboard from "./pages/AdminDashboard";
 
-function App() {
-  const { user, loading, login, logout } = useAuth();
-
-  if (loading) return <p>Loading...</p>;
-
-  return (
-    <div style={{ padding: 20 }}>
-      <h1>Auth test</h1>
-      {user ? (
-        <>
-          <p>
-            Logged in as {user.name} ({user.role})
-          </p>
-          <button onClick={logout}>Logout</button>
-        </>
-      ) : (
-        <button onClick={() => login("testuser@example.com", "Test@1234")}>
-          Login as test user
-        </button>
-      )}
-    </div>
-  );
+function Home() {
+  const { user, loading } = useAuth();
+  if (loading) return <p className="center-text">Loading...</p>;
+  return <Navigate to={user ? homeFor(user.role) : "/login"} replace />;
 }
 
-export default App;
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+
+      {/* USER-only area */}
+      <Route element={<ProtectedRoute allowedRoles={["USER"]} />}>
+        <Route element={<AppLayout />}>
+          <Route path="/dashboard" element={<UserDashboard />} />
+        </Route>
+      </Route>
+
+      {/* ADMIN-only area */}
+      <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
+        <Route element={<AppLayout />}>
+          <Route path="/admin" element={<AdminDashboard />} />
+        </Route>
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
