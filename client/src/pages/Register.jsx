@@ -3,7 +3,7 @@ import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { getErrorMessage } from "../utils/errors";
 import { homeFor } from "../utils/roleHome";
-
+import PasswordInput from "../components/PasswordInput";
 export default function Register() {
   const { user, register } = useAuth();
   const [form, setForm] = useState({
@@ -15,12 +15,9 @@ export default function Register() {
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-
   if (user) return <Navigate to={homeFor(user.role)} replace />;
-
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
-
   const validate = () => {
     const e = {};
     if (!form.name.trim()) e.name = "Name is required";
@@ -32,7 +29,6 @@ export default function Register() {
     if (form.confirm !== form.password) e.confirm = "Passwords do not match";
     return e;
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setApiError("");
@@ -48,7 +44,6 @@ export default function Register() {
       setSubmitting(false);
     }
   };
-
   return (
     <div className="card auth-card">
       <h2>Register</h2>
@@ -77,10 +72,9 @@ export default function Register() {
         </div>
         <div className="form-group">
           <label htmlFor="password">Password</label>
-          <input
+          <PasswordInput
             id="password"
             name="password"
-            type="password"
             value={form.password}
             onChange={handleChange}
           />
@@ -90,10 +84,9 @@ export default function Register() {
         </div>
         <div className="form-group">
           <label htmlFor="confirm">Confirm password</label>
-          <input
+          <PasswordInput
             id="confirm"
             name="confirm"
-            type="password"
             value={form.confirm}
             onChange={handleChange}
           />

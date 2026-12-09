@@ -156,3 +156,71 @@ select:focus {
     align-items: flex-start;
   }
 }
+
+/* Feature requests */
+.small {
+  font-size: 0.85rem;
+}
+
+.alert-success {
+  background: #dcfce7;
+  color: #166534;
+  padding: 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.request-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.request-item {
+  border-top: 1px solid var(--border);
+  padding: 1rem 0;
+}
+
+.request-item:first-child {
+  border-top: none;
+}
+
+.request-item h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.request-item p {
+  margin: 0.4rem 0 0;
+}
+
+.request-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
