@@ -182,3 +182,37 @@
     border-right-color: var(--border);
   }
 }
+.admin-toolbar{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.admin-filter select{
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #fff;
+  font: inherit;
+}
+.admin-actions{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.admin-actions .btn,admin-approve{
+  background: #16a34a;
+  color:#fff;
+  border: 1px solid #16a34a;
+}
+.admin-actions .btn,admin-reject{
+  background: #dc2626;
+  color:#fff;
+  border: 1px solid #dc2626;
+}
+,admin-actions .btn:disabled{
+  opacity: 0.5;
+  cursor: not-allowed;
+}
