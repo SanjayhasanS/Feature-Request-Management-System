@@ -3,20 +3,16 @@ import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { getErrorMessage } from "../utils/errors";
 import { homeFor } from "../utils/roleHome";
-
+import PasswordInput from "../components/PasswordInput";
 export default function Login() {
   const { user, login } = useAuth();
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-
-  // Already logged in? Go to your dashboard
   if (user) return <Navigate to={homeFor(user.role)} replace />;
-
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
-
   const validate = () => {
     const e = {};
     if (!form.email.trim()) e.email = "Email is required";
@@ -24,14 +20,12 @@ export default function Login() {
     if (!form.password) e.password = "Password is required";
     return e;
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setApiError("");
     const found = validate();
     setErrors(found);
     if (Object.keys(found).length > 0) return;
-
     setSubmitting(true);
     try {
       // On success, user is set and the redirect above takes over
@@ -41,7 +35,6 @@ export default function Login() {
       setSubmitting(false);
     }
   };
-
   return (
     <div className="card auth-card">
       <h2>Login</h2>
@@ -60,10 +53,9 @@ export default function Login() {
         </div>
         <div className="form-group">
           <label htmlFor="password">Password</label>
-          <input
+          <PasswordInput
             id="password"
             name="password"
-            type="password"
             value={form.password}
             onChange={handleChange}
           />
