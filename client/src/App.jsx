@@ -31,7 +31,18 @@ export default function App() {
       {/* ADMIN-only area */}
       <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
         <Route element={<AppLayout />}>
-          <Route path="/admin" element={<AdminDashboard />} />
+          <Route
+            path="/admin"
+            element={<AdminDashboard key="active" view="active" />}
+          />
+          <Route
+            path="/admin/approved"
+            element={<AdminDashboard key="approved" view="approved" />}
+          />
+          <Route
+            path="/admin/hidden"
+            element={<AdminDashboard key="hidden" view="hidden" />}
+          />
         </Route>
       </Route>
 
