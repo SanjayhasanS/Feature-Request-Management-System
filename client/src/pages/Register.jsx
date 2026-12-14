@@ -4,6 +4,7 @@ import { useAuth } from "../hooks/useAuth";
 import { getErrorMessage } from "../utils/errors";
 import { homeFor } from "../utils/roleHome";
 import PasswordInput from "../components/PasswordInput";
+import LoginStage from "../components/LoginStage";
 export default function Register() {
   const { user, register } = useAuth();
   const [form, setForm] = useState({
@@ -45,6 +46,7 @@ export default function Register() {
     }
   };
   return (
+    <LoginStage>
     <div className="card auth-card">
       <h2>Register</h2>
       {apiError && <div className="alert-error">{apiError}</div>}
@@ -102,5 +104,6 @@ export default function Register() {
         Already registered? <Link to="/login">Login</Link>
       </p>
     </div>
+    </LoginStage>
   );
 }
