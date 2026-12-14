@@ -1,0 +1,20 @@
+.backdrop {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(320px at var(--x, 50%) var(--y, 30%), rgba(34,211,238,.28), transparent),
+    linear-gradient(-45deg, #0b0f19, #12304a, #2a1650, #0b2e2e);
+  background-size: 100% 100%, 400% 400%;
+  animation: drift 12s ease infinite;
+}
+body .stage { background: transparent; }
+.floater { position: absolute; font-size: 2rem; opacity: .7; animation: bob 7s ease-in-out infinite; }
+.floater-1 { top: 14%; left: 6%; }
+.floater-2 { top: 72%; left: 10%; animation-delay: 1s; }
+.floater-3 { top: 44%; left: 3%; animation-delay: 2s; }
+.floater-4 { top: 18%; right: 7%; animation-delay: 3s; }
+.floater-5 { top: 66%; right: 5%; animation-delay: 4s; }
+.floater-6 { top: 86%; right: 22%; animation-delay: 1.5s; }
+.floater-7 { top: 9%; left: 32%; animation-delay: 2.5s; }
+.floater-8 { top: 88%; left: 30%; animation-delay: 3.5s; }
+@keyframes drift { 50% { background-position: 0 0, 100% 100%; } }
+@keyframes bob { 50% { transform: translateY(-34px) rotate(15deg); } }
+@media (prefers-reduced-motion: reduce) { .backdrop, .floater { animation: none; } }
