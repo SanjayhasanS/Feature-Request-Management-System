@@ -47,3 +47,6 @@ body .menu .menu-trigger:hover, body .menu .menu-trigger.open { background: #1e2
   body .floater { font-size: 1.2rem; opacity: .45; }
   body .stage-title { font-size: 1.6rem; }
 }
+
+/* hidden requests: readable */
+body .request-item.is-hidden { background: #131a2a; opacity: 1; border: 1px dashed #94a3b8; }
