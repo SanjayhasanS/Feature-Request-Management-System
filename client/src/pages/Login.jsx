@@ -28,7 +28,7 @@ export default function Login() {
     if (Object.keys(found).length > 0) return;
     setSubmitting(true);
     try {
-      // On success, user is set and the redirect above takes over
+     
       await login(form.email.trim(), form.password);
     } catch (err) {
       setApiError(getErrorMessage(err));

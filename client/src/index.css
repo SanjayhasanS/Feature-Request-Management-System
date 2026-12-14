@@ -40,7 +40,6 @@ a {
   color: var(--muted);
 }
 
-/* Navbar */
 .navbar {
   display: flex;
   flex-wrap: wrap;
@@ -69,7 +68,6 @@ a {
   font-size: 0.9rem;
 }
 
-/* Cards and forms */
 .card {
   background: #fff;
   border-radius: 8px;
@@ -157,7 +155,6 @@ select:focus {
   }
 }
 
-/* Feature requests */
 .small {
   font-size: 0.85rem;
 }

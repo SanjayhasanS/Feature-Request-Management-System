@@ -25,7 +25,6 @@ const VIEWS = {
     empty: "No hidden requests.",
   },
 };
-// Each request belongs to exactly one view
 const inView = (r, view) => {
   if (view === "hidden") return !r.isVisible;
   if (view === "approved") return r.isVisible && r.status === "APPROVED";
@@ -33,16 +32,16 @@ const inView = (r, view) => {
 };
 export default function AdminDashboard({ view = "active" }) {
   const [requests, setRequests] = useState([]);
-  const [statusFilter, setStatusFilter] = useState("ALL"); // only used in "active"
+  const [statusFilter, setStatusFilter] = useState("ALL");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [actionError, setActionError] = useState("");
-  const [busyId, setBusyId] = useState(null); // row currently being updated
+  const [busyId, setBusyId] = useState(null);
   const [attempt, setAttempt] = useState(0);
-  const [notice, setNotice] = useState(null); // { text, undo? }
+  const [notice, setNotice] = useState(null);
   const info = VIEWS[view] ?? VIEWS.active;
   useEffect(() => {
-    let ignore = false; // avoids updating state after the page is left
+    let ignore = false;
     getAllFeatureRequests()
       .then((data) => {
         if (!ignore) setRequests(data);
@@ -57,7 +56,6 @@ export default function AdminDashboard({ view = "active" }) {
       ignore = true;
     };
   }, [attempt]);
-  // Toast disappears by itself after a few seconds
   useEffect(() => {
     if (!notice) return;
     const t = setTimeout(() => setNotice(null), 6000);
@@ -68,8 +66,6 @@ export default function AdminDashboard({ view = "active" }) {
     setLoading(true);
     setAttempt((a) => a + 1);
   };
-  // The update APIs return createdBy as a plain id, so merge only the
-  // changed fields into the row we already have (keeps the submitter's name).
   const applyUpdate = (updated) => {
     setRequests((prev) =>
       prev.map((r) =>

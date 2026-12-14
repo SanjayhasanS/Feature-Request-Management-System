@@ -19,7 +19,6 @@ export default function PasswordInput({ id, name, value, onChange }) {
         title={visible ? "Hide password" : "Show password"}
       >
         {visible ? (
-          // eye with a slash: password is visible, click to hide
           <svg
             width="20"
             height="20"
@@ -35,7 +34,6 @@ export default function PasswordInput({ id, name, value, onChange }) {
             <line x1="1" y1="1" x2="23" y2="23" />
           </svg>
         ) : (
-          // plain eye: password is hidden, click to show
           <svg
             width="20"
             height="20"
