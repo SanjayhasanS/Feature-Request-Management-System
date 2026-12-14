@@ -6,10 +6,10 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const featureRequestRoutes = require("./routes/featureRequestRoutes");
 const adminRoutes = require("./routes/adminRoutes");
-
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173").split(",");
 const app = express();
 app.set("trust proxy", 1);
-app.use(cors());
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 app.get("/api/health", (req, res) => {
