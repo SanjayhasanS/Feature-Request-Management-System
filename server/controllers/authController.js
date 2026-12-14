@@ -20,8 +20,8 @@ exports.register = async (req, res) => {
     if (typeof name !== "string" || typeof email !== "string" || typeof password !== "string") {
       return res.status(400).json({ message: "Invalid input" });
     }
-    if (name.trim().length < 2) {
-      return res.status(400).json({ message: "Name must be at least 2 characters" });
+    if (name.trim().length < 2 || name.trim().length > 50) {
+      return res.status(400).json({ message: "Name must be between 2 and 50 characters" });
     }
     if (!emailRegex.test(email.trim())) {
       return res.status(400).json({ message: "Invalid email address" });
