@@ -59,6 +59,7 @@ export default function Navbar() {
   const initial = (user.name || "?").trim().charAt(0).toUpperCase();
   const isAdmin = user.role === "ADMIN";
 
+  // Close the menu on outside click or Esc
   useEffect(() => {
     if (!open) return;
     const onMouseDown = (e) => {
@@ -77,7 +78,8 @@ export default function Navbar() {
     };
   }, [open]);
 
-
+  // Admin: refresh the badge counts every time the menu opens
+  useEffect(() => {
     if (!open || !isAdmin) return;
     let ignore = false;
     getAllFeatureRequests()
@@ -92,7 +94,8 @@ export default function Navbar() {
         });
       })
       .catch(() => {
-  
+        // counts are optional; the menu still works without them
+      });
     return () => {
       ignore = true;
     };
