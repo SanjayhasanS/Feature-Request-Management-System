@@ -11,7 +11,7 @@ export default function UserDashboard() {
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    let ignore = false; // avoids updating state after the page is left
+    let ignore = false; 
     getMyFeatureRequests()
       .then((data) => {
         if (!ignore) setRequests(data);
@@ -33,7 +33,6 @@ export default function UserDashboard() {
     setAttempt((a) => a + 1);
   };
 
-  // New requests appear at the top without a reload
   const handleCreated = (created) => setRequests((prev) => [created, ...prev]);
 
   return (

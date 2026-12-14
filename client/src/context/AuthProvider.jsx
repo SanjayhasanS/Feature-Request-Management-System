@@ -4,12 +4,11 @@ import { AuthContext } from "./authContext";
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  // Only "loading" if there is a saved token we need to verify
+
   const [loading, setLoading] = useState(() =>
     Boolean(localStorage.getItem("token"))
   );
 
-  // Restore the session on page load
   useEffect(() => {
     if (!localStorage.getItem("token")) return;
 
@@ -33,7 +32,7 @@ export default function AuthProvider({ children }) {
 
   const register = async (name, email, password) => {
     const res = await api.post("/auth/register", { name, email, password });
-    saveSession(res.data); // register also returns a token
+    saveSession(res.data);
     return res.data.user;
   };
 

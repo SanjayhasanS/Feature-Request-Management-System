@@ -212,7 +212,7 @@
   color:#fff;
   border: 1px solid #dc2626;
 }
-,admin-actions .btn:disabled{
+.admin-actions .btn:disabled{
   opacity: 0.5;
   cursor: not-allowed;
 }

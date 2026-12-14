@@ -7,10 +7,8 @@ export default function ProtectedRoute({ allowedRoles }) {
 
   if (loading) return <p className="center-text">Loading...</p>;
 
-  // Not logged in
   if (!user) return <Navigate to="/login" replace />;
 
-  // Logged in, but wrong role for this page
   if (allowedRoles && !allowedRoles.includes(user.role)) {
     return <Navigate to={homeFor(user.role)} replace />;
   }
